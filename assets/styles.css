@@ -1,0 +1,32 @@
+:root { --radius: 1rem; }
+* { box-sizing: border-box; }
+body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#0F172A; }
+h1,h2,h3 { font-family: 'Playfair Display', Inter, serif; }
+.card { border-radius: 1.25rem; border:1px solid #dcfce7; background: #fff; padding: 1rem; box-shadow: 0 16px 36px -16px rgba(16,185,129,.25); }
+.badge { display:inline-flex; align-items:center; border-radius:999px; padding:.2rem .6rem; font-size:.75rem; font-weight:700; background: #dcfce7; color:#065f46; border:1px solid #a7f3d0; }
+.btn { display:inline-flex; align-items:center; gap:.5rem; border-radius: .9rem; padding:.65rem 1.1rem; font-weight:600; }
+.btn-green { background:#16a34a; color:#fff; }
+.product-img { position: relative; overflow: hidden; border-radius: 1rem; }
+.product-img img { transition: transform .35s ease; display:block; width:100%; height: 14rem; object-fit: cover; }
+.product-card:hover .product-img img { transform: scale(1.03); }
+
+/* Ingredient callouts */
+.callouts { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem; }
+.callout { position:relative; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .55rem; border-radius:999px; border:1px solid #a7f3d0; background:#f0fdf4; font-size:.72rem; color:#065f46; }
+.callout[data-info]:hover::after { 
+  content: attr(data-info);
+  position:absolute; left:0; right:auto; bottom:calc(100% + 8px);
+  white-space:nowrap; background:#064e3b; color:#ecfdf5; font-size:.72rem; padding:.35rem .5rem; border-radius:.5rem; box-shadow: 0 10px 20px -10px rgba(0,0,0,.3);
+}
+.callout .dot { width:10px; height:10px; border-radius:999px; background:#16a34a; display:inline-block; }
+
+/* Product detail ingredient list */
+.ing-list { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:.5rem; }
+.ing { display:flex; align-items:center; gap:.5rem; padding:.45rem .6rem; border:1px dashed #a7f3d0; border-radius:.75rem; background:#f0fdf4; font-size:.85rem; }
+.ing .dot { width:10px; height:10px; border-radius:999px; background:#16a34a; }
+.tooltip { position:relative; cursor:help; }
+.tooltip:hover::after {
+  content: attr(data-tooltip);
+  position:absolute; left:0; bottom:calc(100% + 6px);
+  white-space:nowrap; background:#065f46; color:#ecfdf5; font-size:.72rem; padding:.35rem .5rem; border-radius:.5rem;
+}
